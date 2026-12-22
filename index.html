@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeendDost — Sleep Tracker | Neend pakki, subah fresh</title>
+<meta name="description" content="NeendDost — sleep tracker and bedtime planner. 90-minute sleep cycles, sleep debt, weekly chart, wind-down checklist. Data sirf tumhare browser mein.">
+<meta property="og:title" content="NeendDost — Sleep Tracker">
+<meta property="og:description" content="Neend pakki, subah fresh. Sleep cycles, debt tracker aur weekly chart — bina login.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c2422'/%3E%3Cpath d='M42 12a20 20 0 1 0 10 30A22 22 0 0 1 42 12z' fill='%23e9a13b'/%3E%3Ccircle cx='46' cy='16' r='3' fill='%23f6ecd8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><span class="moon"></span><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i><i class="s6"></i></div>
+<main class="wrap">
+  <header class="hero reveal">
+    <div class="brand"><span class="logo" aria-hidden="true">☾</span><div><b>NeendDost</b><small>SLEEP TRACKER</small></div>
+      <span class="pill">🌙 Bina login · browser mein save</span></div>
+    <h1>Neend pakki,<br><em>subah fresh.</em></h1>
+    <p class="sub">Kab sona hai, kitni neend mili, aur kitni udhaar bachi — sab ek jagah. 90-minute cycles ke hisaab se utho, alarm se ladna band karo.</p>
+    <div class="stats" aria-label="Sleep summary">
+      <div class="stat"><b id="stLast" data-v="0">0</b><span>kal raat</span></div>
+      <div class="stat"><b id="stAvg" data-v="0">0</b><span>7-din average</span></div>
+      <div class="stat"><b id="stDebt" data-v="0">0</b><span>neend udhaar</span></div>
+      <div class="stat"><b id="stScore" data-v="0">0</b><span>sleep score /100</span></div>
+    </div>
+    <p class="sample-note" id="sampleNote">📌 Sample data dikh raha hai — apni pehli raat log karo, sample hat jayega.</p>
+  </header>
+
+  <section class="card reveal" aria-labelledby="cycleH">
+    <div class="card-head"><h2 id="cycleH">⏰ Cycle calculator</h2><span class="hint">90-min cycle + 15 min neend aane mein</span></div>
+    <div class="tabs" role="tablist" aria-label="Calculator mode">
+      <button type="button" class="tab on" id="tabWake" role="tab" aria-selected="true">Subah uthna hai → kab sou?</button>
+      <button type="button" class="tab" id="tabBed" role="tab" aria-selected="false">Abhi sone ja raha hu → kab uthu?</button>
+    </div>
+    <div class="cycle-form">
+      <label><span id="cycleLabel">Uthne ka time</span><input type="time" id="cycleTime" value="07:00"></label>
+      <button type="button" class="btn primary" id="cycleBtn">Hisaab karo</button>
+      <button type="button" class="btn ghost" id="nowBtn">Abhi ka time</button>
+    </div>
+    <div class="cycles" id="cycleOut" aria-live="polite"></div>
+    <p class="fine">Cycle ke beech mein uthne se groggy feel hota hai. 5–6 cycles (7.5–9 ghante) sabse best maane jaate hain.</p>
+  </section>
+
+  <section class="grid2">
+    <div class="card reveal" aria-labelledby="logH">
+      <div class="card-head"><h2 id="logH">📓 Raat log karo</h2></div>
+      <form id="logForm">
+        <label class="fld"><span>Date (jis subah uthe)</span><input type="date" id="fDate" required></label>
+        <div class="row2">
+          <label class="fld"><span>Soye kab?</span><input type="time" id="fBed" value="23:30" required></label>
+          <label class="fld"><span>Uthe kab?</span><input type="time" id="fWake" value="07:00" required></label>
+        </div>
+        <div class="fld"><span>Neend kaisi thi?</span>
+          <div class="stars" id="stars" role="radiogroup" aria-label="Sleep quality">
+            <button type="button" data-q="1" aria-label="1 star">★</button><button type="button" data-q="2" aria-label="2 stars">★</button><button type="button" data-q="3" aria-label="3 stars">★</button><button type="button" data-q="4" aria-label="4 stars">★</button><button type="button" data-q="5" aria-label="5 stars">★</button>
+            <em id="qLabel">Theek-thaak</em>
+          </div>
+        </div>
+        <div class="fld"><span>Kya hua tha? (tap karo)</span>
+          <div class="chips" id="tagChips"></div>
+        </div>
+        <div class="preview" id="durPreview" aria-live="polite"></div>
+        <button class="btn primary big" type="submit">Save karo 🌙</button>
+      </form>
+    </div>
+
+    <div class="card reveal" aria-labelledby="weekH">
+      <div class="card-head"><h2 id="weekH">📊 Pichhle 7 din</h2><span class="hint">target 8 ghante</span></div>
+      <div class="chart" id="chart" aria-label="Weekly sleep chart"></div>
+      <div class="insights" id="insights"></div>
+      <div class="row-btns">
+        <button type="button" class="btn ghost" id="copyBtn">📋 Summary copy</button>
+        <button type="button" class="btn ghost danger" id="resetBtn">Sample wapas lao</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="card reveal" aria-labelledby="windH">
+      <div class="card-head"><h2 id="windH">🕯️ Aaj raat wind-down</h2><span class="hint" id="windPct">0%</span></div>
+      <div class="bar"><i id="windBar"></i></div>
+      <ul class="wind" id="windList"></ul>
+      <p class="fine" id="windMsg">Sone se 1 ghanta pehle shuru karo — dimaag ko signal milta hai.</p>
+    </div>
+    <div class="card reveal" aria-labelledby="histH">
+      <div class="card-head"><h2 id="histH">🗂️ History</h2><span class="hint" id="histCount"></span></div>
+      <ul class="hist" id="histList"></ul>
+      <div class="empty" id="histEmpty" hidden><span>🌑</span><p>Abhi koi raat log nahi hui.<br>Pehli raat upar se save karo.</p></div>
+    </div>
+  </section>
+
+  <footer class="reveal">
+    <p><b>NeendDost</b> · Data sirf tumhare browser (localStorage) mein rehta hai — koi server, koi login nahi.</p>
+    <p class="fine">Ye general jaankari hai, medical salah nahi. Lagatar neend ki dikkat ho toh doctor se baat karo.</p>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
