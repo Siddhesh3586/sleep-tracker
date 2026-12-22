@@ -16,9 +16,9 @@ function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.is
 function save(){localStorage.setItem(KEY,JSON.stringify(state))}
 let state=load();
 const mins=t=>{const[a,b]=t.split(":").map(Number);return a*60+b};
-const fmtT=m=>{m=((m%1440)+1440)%1440;let h=Math.floor(m/60),mm=m%60;const ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+String(mm).padStart(2,"0")+" "+ap};
+const fmtT=m=>{m=Math.round(m);m=((m%1440)+1440)%1440;let h=Math.floor(m/60),mm=m%60;const ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+String(mm).padStart(2,"0")+" "+ap};
 const durOf=l=>{let d=l.wake-l.bed;if(d<=0)d+=1440;return d};
-const fmtD=m=>Math.floor(m/60)+"h "+String(Math.round(m%60)).padStart(2,"0")+"m";
+const fmtD=m=>{m=Math.round(m);return Math.floor(m/60)+"h "+String(m%60).padStart(2,"0")+"m"};
 const dayName=ds=>new Date(ds+"T12:00:00").toLocaleDateString("en-IN",{weekday:"short"});
 const dateLbl=ds=>new Date(ds+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",weekday:"short"});
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2800)}
@@ -87,7 +87,7 @@ function render(){
   countUp($("#stDebt"),have.length?fmtD(debt):"—");
   let score=0;
   if(have.length){const durScore=Math.min(1,avg/480)*60;
-    const qScore=have.reduce((s,w)=>s+w.q,0)/have.length/5*25;
+    const qScore=have.reduce((s,w)=>s+w.log.q,0)/have.length/5*25;
     const beds=have.map(w=>w.log.bed<720?w.log.bed+1440:w.log.bed);
     const spread=Math.max(...beds)-Math.min(...beds);
     const regScore=Math.max(0,1-spread/240)*15;
