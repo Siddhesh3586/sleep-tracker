@@ -151,7 +151,7 @@ $("#copyBtn").onclick=async()=>{
   const week=last7().filter(w=>w.log);
   if(!week.length){toast("Pehle ek raat log karo");return}
   const avg=week.reduce((s,w)=>s+durOf(w.log),0)/week.length;
-  const txt="🌙 Meri neend — pichhle 7 din\nAverage: "+fmtD(avg)+"\n"+week.map(w=>dayName(w.date)+": "+fmtD(durOf(w.log))+" "+"★".repeat(w.log.q)).join("\n")+"\n— NeendDost se";
+  const txt="🌙 Meri neend — pichhle 7 din\nAverage: "+fmtD(avg)+"\n"+week.map(w=>dayName(w.date)+": "+fmtD(durOf(w.log))+" "+"★".repeat(w.log.q)).join("\n")+"\n— SleepTrack se";
   try{await navigator.clipboard.writeText(txt);toast("📋 Summary copy ho gaya!")}catch(e){toast("Copy nahi hua — browser permission check karo")}
 };
 $("#resetBtn").onclick=()=>{state={logs:sample(),sample:true,wind:state.wind};save();render();toast("Sample data wapas aa gaya")};

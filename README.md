@@ -1,4 +1,4 @@
-# NeendDost — Sleep Tracker 🌙
+# SleepTrack — Sleep Tracker 🌙
 
 **Neend pakki, subah fresh.** A mobile-first sleep tracker and bedtime planner — no login, data stays in your browser.
 
